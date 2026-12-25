@@ -200,6 +200,17 @@ textarea {
     background: #252525;
 }
 
+.chat-acoes button.btn-copilot {
+    background: #24292f;
+    border: 1px solid #57606a;
+    color: #f6f8fa;
+}
+
+.chat-acoes button.btn-copilot:hover {
+    background: #3f4650;
+    color: #ffffff;
+}
+
 .chat-acoes button:disabled {
     cursor: wait;
     opacity: 0.65;

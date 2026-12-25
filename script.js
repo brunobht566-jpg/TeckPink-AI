@@ -2,6 +2,7 @@
 const perguntaInput = document.getElementById("pergunta");
 const consultarBotao = document.getElementById("consultar");
 const novaConversaBotao = document.getElementById("novaConversa");
+const abrirCopilotBotao = document.getElementById("abrirCopilot");
 const limparHistoricoBotao = document.getElementById("limparHistorico");
 const listaHistorico = document.getElementById("listaHistorico");
 const conversaElemento = document.getElementById("conversa");
@@ -146,6 +147,25 @@ async function enviarPergunta() {
 }
 
 consultarBotao.addEventListener("click", enviarPergunta);
+abrirCopilotBotao.addEventListener("click", async () => {
+    const pergunta = perguntaInput.value.trim();
+
+    if (!pergunta) {
+        alert("Digite uma pergunta antes de abrir o Copilot!");
+        perguntaInput.focus();
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(pergunta);
+        alert("Pergunta copiada! Cole-a no Copilot Chat.");
+    } catch {
+        alert("Não foi possível copiar automaticamente. Copie a pergunta do campo de texto.");
+    }
+
+    window.open("https://github.com/copilot", "_blank", "noopener,noreferrer");
+});
+
 novaConversaBotao.addEventListener("click", () => {
     perguntaInput.value = "";
     conversaElemento.replaceChildren();
